@@ -32,6 +32,8 @@ Locked 2026-12-06 (ET), before any 2025 model score exists. Source: `results/bas
 
 Changes after this commit must be logged here with a reason, and reported as changes.
 
+Machine-readable copy (added 2026-12-06 after the frozen test, same values, no change): `docs/locked_targets.json`. `run/32_score.py` reads B and the factors from it.
+
 ## Frozen hyperparameters
 
 Frozen 2026-12-06 (ET) from time-based CV on 2021-2024 (3 expanding yearly folds, validate 2022, 2023, 2024; chosen by mean validation MAPE). Source: `results/cv_grid_*.csv`, `results/best_params.json`, `results/cv_summary.csv`. No 2025 data was used.

@@ -9,8 +9,9 @@ from miso.metrics import score
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 METHODS = ["baseline_168", "baseline_24", "ridge", "hgb", "knn", "eia_df"]
-B = 4.293  # locked: pooled 2022-2024 MAPE of the better naive baseline
-ALARM = 1.5
+LOCKED = json.loads((Path(__file__).resolve().parents[1] / "docs" / "locked_targets.json").read_text())
+B = LOCKED["B_mape_pct"]  # locked: pooled 2022-2024 MAPE of the better naive baseline
+ALARM = LOCKED["alarm_mape_pct"]
 
 
 def main():
@@ -27,11 +28,11 @@ def main():
         "best_model": best["model"],
         "best_mape": round(best["mape"], 4),
         "eia_mape": round(eia, 4),
-        "S1_must_le_0.90B": bool(best["mape"] <= 0.90 * B),
-        "S1_floor_le_0.95B": bool(best["mape"] <= 0.95 * B),
-        "S1plus_le_0.80B": bool(best["mape"] <= 0.80 * B),
-        "S2_le_eia_plus_1pt": bool(best["mape"] <= eia + 1.0),
-        "thresholds": {"S1_must": round(0.90 * B, 3), "S1_floor": round(0.95 * B, 3), "S1plus": round(0.80 * B, 3), "S2": round(eia + 1.0, 3)},
+        "S1_must_le_0.90B": bool(best["mape"] <= LOCKED["S1_must_factor"] * B),
+        "S1_floor_le_0.95B": bool(best["mape"] <= LOCKED["S1_floor_factor"] * B),
+        "S1plus_le_0.80B": bool(best["mape"] <= LOCKED["S1plus_factor"] * B),
+        "S2_le_eia_plus_1pt": bool(best["mape"] <= eia + LOCKED["S2_points_over_eia"]),
+        "thresholds": {"S1_must": round(LOCKED["S1_must_factor"] * B, 3), "S1_floor": round(LOCKED["S1_floor_factor"] * B, 3), "S1plus": round(LOCKED["S1plus_factor"] * B, 3), "S2": round(eia + LOCKED["S2_points_over_eia"], 3)},
         "alarm": bool((models["mape"] < ALARM).any()),
     }
     (RESULTS / "targets_check.json").write_text(json.dumps(check, indent=2) + "\n")

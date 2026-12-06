@@ -1,0 +1,11 @@
+{
+  "locked_on": "2026-12-06",
+  "locked_in_commit": "lock success targets (tag targets-locked)",
+  "source": "results/baselines_val.csv, pooled 2022-2024, better naive baseline (same hour yesterday)",
+  "B_mape_pct": 4.293,
+  "S1_must_factor": 0.90,
+  "S1_floor_factor": 0.95,
+  "S1plus_factor": 0.80,
+  "S2_points_over_eia": 1.0,
+  "alarm_mape_pct": 1.5
+}
