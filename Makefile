@@ -7,3 +7,7 @@ setup:
 
 test:
 	$(PY) -m pytest -q
+
+.PHONY: baselines
+baselines:
+	$(PY) run/10_baselines.py
