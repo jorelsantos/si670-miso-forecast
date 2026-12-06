@@ -34,3 +34,7 @@ final:
 .PHONY: score
 score:
 	$(PY) run/32_score.py
+
+.PHONY: strict
+strict:
+	$(PY) run/31_strict.py

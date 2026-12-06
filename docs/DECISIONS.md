@@ -46,3 +46,7 @@ Reference on the same validation hours: same hour last week 6.933%, same hour ye
 Note: the models use the day_start origin (data through the end of D-1). MISO issues its forecast earlier on D-1, so this comparison favors the models. The strict_10am variant (lags of 48 h) measures that gap after the frozen test.
 
 Changes after this commit must be logged here with a reason, and reported as changes.
+
+## Strict-origin variant (pre-planned, not a re-tune)
+
+Decided in plan v3 before the 2025 test. After the frozen test, the best model (hgb) was refit with the same frozen parameters on `strict_10am` features (origin 10:00 Central on D-1; lags of 48 h and 168 h; day D-2 statistics). No new tuning. Scored on the 8,668 hours usable under both origins. Results: `results/test_2025_strict_scores.csv`.
