@@ -50,3 +50,7 @@ drift-facts:
 .PHONY: slices
 slices:
 	$(PY) run/41_slices.py
+
+.PHONY: stress2026
+stress2026:
+	$(PY) run/42_stress2026.py

@@ -52,3 +52,7 @@ Changes after this commit must be logged here with a reason, and reported as cha
 ## Strict-origin variant (pre-planned, not a re-tune)
 
 Decided in plan v3 before the 2025 test. After the frozen test, the best model (hgb) was refit with the same frozen parameters on `strict_10am` features (origin 10:00 Central on D-1; lags of 48 h and 168 h; day D-2 statistics). No new tuning. Scored on the 8,668 hours usable under both origins. Results: `results/test_2025_strict_scores.csv`.
+
+## 2026 stress test (optional, beyond the proposal)
+
+Frozen models (trained 2021-2024, frozen parameters, no tuning) applied to Jan 1 - Dec 4, 2026 (8,047 usable hours with an EIA forecast). No new download. Results: `results/stress_2026_scores.csv`. Not part of the locked targets.
