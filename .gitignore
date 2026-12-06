@@ -1,0 +1,6 @@
+data/raw
+data/clean/*.csv
+.venv/
+__pycache__/
+.pytest_cache/
+*.zip
