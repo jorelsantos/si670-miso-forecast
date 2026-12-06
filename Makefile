@@ -11,3 +11,14 @@ test:
 .PHONY: baselines
 baselines:
 	$(PY) run/10_baselines.py
+
+.PHONY: cv-default cv-tuned
+cv-default:
+	$(PY) run/20_cv.py --model ridge --grid default
+	$(PY) run/20_cv.py --model hgb --grid default
+	$(PY) run/20_cv.py --model knn --grid default
+
+cv-tuned:
+	$(PY) run/20_cv.py --model ridge --grid tuned
+	$(PY) run/20_cv.py --model hgb --grid tuned
+	$(PY) run/20_cv.py --model knn --grid tuned
