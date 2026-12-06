@@ -16,7 +16,21 @@ Defaults from plan v3 (docs/PLAN.md section 6). Status "default" until changed; 
 
 ## Locked success targets
 
-(empty until the targets are locked)
+Locked 2026-12-06 (ET), before any 2025 model score exists. Source: `results/baselines_val.csv`, pooled 2022-2024 validation rows (26,229 hours).
+
+- B = MAPE of the better naive baseline (same hour yesterday) = 4.293%. Same hour last week = 6.932%. EIA day-ahead (reference) = 2.907%.
+
+| Target | Rule | Threshold (2025 MAPE of the best model) |
+|---|---|---|
+| S1 must | at most 0.90 x B | 3.864% or lower |
+| S1 floor | at most 0.95 x B | 4.078% or lower |
+| S1+ stretch | at most 0.80 x B | 3.434% or lower |
+| S2 stretch | at most EIA 2025 MAPE + 1.0 point, on the same hours | computed at scoring time (DATA_README reference: 2.38% + 1.0 = about 3.38%) |
+| S3 story | 2025 monthly mean residual (actual minus predicted) per model and for EIA, with 95% bootstrap interval; state yes or no for a positive drift | no causal claim |
+| S4 rubric | 3 model families; at least 1 visualization in the report; pitch under 1 minute; 1 to 2 minute overview ready | checklist |
+| Alarm | any model 2025 MAPE below 1.5% | stop and audit for leakage |
+
+Changes after this commit must be logged here with a reason, and reported as changes.
 
 ## Frozen hyperparameters
 
