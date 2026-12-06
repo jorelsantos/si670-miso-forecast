@@ -65,7 +65,7 @@ def build_features(df: pd.DataFrame, origin: str = "day_start"):
     X = pd.DataFrame(index=df.index)
     # Calendar (known in advance)
     X["hour_ct"] = ts_ct.dt.hour
-    X["dow"] = ts_ct.dt.dayofweek
+    X["dow"] = ts_ct.dt.day_of_week
     X["month"] = ts_ct.dt.month
     X["is_weekend"] = (X["dow"] >= 5).astype(int)
     hol = _us_holidays(date_ct)
