@@ -46,3 +46,7 @@ drift:
 .PHONY: drift-facts
 drift-facts:
 	$(PY) run/43_drift_facts.py
+
+.PHONY: slices
+slices:
+	$(PY) run/41_slices.py
