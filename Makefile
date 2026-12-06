@@ -26,3 +26,7 @@ cv-tuned:
 .PHONY: cv-summary
 cv-summary:
 	$(PY) run/21_cv_summary.py
+
+.PHONY: final
+final:
+	$(PY) run/30_final.py
