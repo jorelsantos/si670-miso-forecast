@@ -34,4 +34,15 @@ Changes after this commit must be logged here with a reason, and reported as cha
 
 ## Frozen hyperparameters
 
-(empty until the parameters are frozen)
+Frozen 2026-12-06 (ET) from time-based CV on 2021-2024 (3 expanding yearly folds, validate 2022, 2023, 2024; chosen by mean validation MAPE). Source: `results/cv_grid_*.csv`, `results/best_params.json`, `results/cv_summary.csv`. No 2025 data was used.
+
+| Model | Parameters | CV MAE mean (MW) | CV MAPE mean |
+|---|---|---|---|
+| ridge | alpha = 10 | 2,370 | 3.171% |
+| hgb | learning_rate = 0.05, max_leaf_nodes = 63, max_iter = 500, l2_regularization = 0.0, early_stopping = False | 2,226 | 2.907% |
+| knn | n_neighbors = 30, weights = distance | 2,300 | 3.016% |
+
+Reference on the same validation hours: same hour last week 6.933%, same hour yesterday 4.293%, EIA day-ahead 2.907%.
+Note: the models use the day_start origin (data through the end of D-1). MISO issues its forecast earlier on D-1, so this comparison favors the models. The strict_10am variant (lags of 48 h) measures that gap after the frozen test.
+
+Changes after this commit must be logged here with a reason, and reported as changes.

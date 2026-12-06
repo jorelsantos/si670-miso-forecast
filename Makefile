@@ -22,3 +22,7 @@ cv-tuned:
 	$(PY) run/20_cv.py --model ridge --grid tuned
 	$(PY) run/20_cv.py --model hgb --grid tuned
 	$(PY) run/20_cv.py --model knn --grid tuned
+
+.PHONY: cv-summary
+cv-summary:
+	$(PY) run/21_cv_summary.py
