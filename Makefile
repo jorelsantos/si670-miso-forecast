@@ -30,3 +30,7 @@ cv-summary:
 .PHONY: final
 final:
 	$(PY) run/30_final.py
+
+.PHONY: score
+score:
+	$(PY) run/32_score.py

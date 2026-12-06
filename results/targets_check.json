@@ -1,0 +1,16 @@
+{
+  "best_model": "hgb",
+  "best_mape": 2.6392,
+  "eia_mape": 2.3816,
+  "S1_must_le_0.90B": true,
+  "S1_floor_le_0.95B": true,
+  "S1plus_le_0.80B": true,
+  "S2_le_eia_plus_1pt": true,
+  "thresholds": {
+    "S1_must": 3.864,
+    "S1_floor": 4.078,
+    "S1plus": 3.434,
+    "S2": 3.382
+  },
+  "alarm": false
+}
