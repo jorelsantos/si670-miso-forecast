@@ -1,0 +1,97 @@
+{
+ "eia_local_minus_utc_offsets_hours": [
+  5.0
+ ],
+ "eia_raw_rows": 51960,
+ "eia_duplicate_utc_rows": 0,
+ "eia_missing_hour_rows": 0,
+ "eia_last_hour_with_actual_demand_utc": "2026-12-05 04:00:00",
+ "weather": {
+  "MSP": {
+   "isd_hours": 40639,
+   "iem_hours": 51855,
+   "overlap_hours": 40618,
+   "isd_vs_iem_mean_abs_diff_F": 0.0429440149687336,
+   "isd_vs_iem_max_abs_diff_F": 6.920000000000002,
+   "from_isd_final": 40639,
+   "from_iem_final": 11237,
+   "still_missing_after_fill": 0,
+   "interpolated_hours": 60,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "DTW": {
+   "isd_hours": 40695,
+   "iem_hours": 51880,
+   "overlap_hours": 40666,
+   "isd_vs_iem_mean_abs_diff_F": 0.05782914474007815,
+   "isd_vs_iem_max_abs_diff_F": 5.060000000000002,
+   "from_isd_final": 40695,
+   "from_iem_final": 11214,
+   "still_missing_after_fill": 5,
+   "interpolated_hours": 22,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "IND": {
+   "isd_hours": 40739,
+   "iem_hours": 51912,
+   "overlap_hours": 40730,
+   "isd_vs_iem_mean_abs_diff_F": 0.043623373434815156,
+   "isd_vs_iem_max_abs_diff_F": 11.599999999999994,
+   "from_isd_final": 40739,
+   "from_iem_final": 11182,
+   "still_missing_after_fill": 0,
+   "interpolated_hours": 15,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "STL": {
+   "isd_hours": 40707,
+   "iem_hours": 51879,
+   "overlap_hours": 40707,
+   "isd_vs_iem_mean_abs_diff_F": 0.04451224605104839,
+   "isd_vs_iem_max_abs_diff_F": 4.3199999999999985,
+   "from_isd_final": 40707,
+   "from_iem_final": 11172,
+   "still_missing_after_fill": 0,
+   "interpolated_hours": 57,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "LIT": {
+   "isd_hours": 40676,
+   "iem_hours": 51731,
+   "overlap_hours": 40543,
+   "isd_vs_iem_mean_abs_diff_F": 0.05068988481365531,
+   "isd_vs_iem_max_abs_diff_F": 68.94,
+   "from_isd_final": 40676,
+   "from_iem_final": 11188,
+   "still_missing_after_fill": 19,
+   "interpolated_hours": 53,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "MSY": {
+   "isd_hours": 40666,
+   "iem_hours": 51859,
+   "overlap_hours": 40628,
+   "isd_vs_iem_mean_abs_diff_F": 0.04789652456434075,
+   "isd_vs_iem_max_abs_diff_F": 5.0,
+   "from_isd_final": 40666,
+   "from_iem_final": 11231,
+   "still_missing_after_fill": 0,
+   "interpolated_hours": 39,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  },
+  "DSM": {
+   "isd_hours": 40747,
+   "iem_hours": 51932,
+   "overlap_hours": 40745,
+   "isd_vs_iem_mean_abs_diff_F": 0.044018652595411024,
+   "isd_vs_iem_max_abs_diff_F": 5.079999999999998,
+   "from_isd_final": 40747,
+   "from_iem_final": 11187,
+   "still_missing_after_fill": 0,
+   "interpolated_hours": 2,
+   "implausible_temp_hours(<-50F or >125F)": 0
+  }
+ },
+ "miso_hourly_rows": 43824,
+ "miso_hourly_2026_ytd_rows": 8111
+}
