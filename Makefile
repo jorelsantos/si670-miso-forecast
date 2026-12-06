@@ -38,3 +38,11 @@ score:
 .PHONY: strict
 strict:
 	$(PY) run/31_strict.py
+
+.PHONY: drift
+drift:
+	$(PY) run/40_drift.py
+
+.PHONY: drift-facts
+drift-facts:
+	$(PY) run/43_drift_facts.py
