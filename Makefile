@@ -58,3 +58,7 @@ stress2026:
 .PHONY: figures
 figures:
 	$(PY) run/50_figures.py
+
+.PHONY: peak-window
+peak-window:
+	$(PY) run/51_peak_window.py

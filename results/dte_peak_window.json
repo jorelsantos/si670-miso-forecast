@@ -1,0 +1,10 @@
+{
+  "window": "Mon-Fri 15:00-18:59 America/Detroit (DTE D1.11 peak)",
+  "year": 2025,
+  "weekday_days": 261,
+  "weekday_peaks_in_window": 138,
+  "summer_weekday_days_jun_sep": 87,
+  "summer_weekday_peaks_in_window": 86,
+  "weekday_share_pct": 52.9,
+  "summer_weekday_share_pct": 98.9
+}
