@@ -55,9 +55,12 @@ slices:
 stress2026:
 	$(PY) run/42_stress2026.py
 
-.PHONY: figures
+.PHONY: figures figures-poster
 figures:
 	$(PY) run/50_figures.py
+
+figures-poster:
+	$(PY) run/52_poster_figures.py
 
 .PHONY: peak-window
 peak-window:

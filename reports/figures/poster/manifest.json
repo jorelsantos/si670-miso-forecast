@@ -1,0 +1,38 @@
+{
+  "fig1": {
+    "size_in": [
+      11.05,
+      5.4
+    ],
+    "dpi": 300,
+    "min_font_pt": 24.0,
+    "n_text": 20
+  },
+  "fig2": {
+    "size_in": [
+      11.05,
+      6.0
+    ],
+    "dpi": 300,
+    "min_font_pt": 24.0,
+    "n_text": 17
+  },
+  "fig3": {
+    "size_in": [
+      11.05,
+      6.6
+    ],
+    "dpi": 300,
+    "min_font_pt": 24.0,
+    "n_text": 19
+  },
+  "fig4": {
+    "size_in": [
+      11.05,
+      5.8
+    ],
+    "dpi": 300,
+    "min_font_pt": 24.0,
+    "n_text": 21
+  }
+}

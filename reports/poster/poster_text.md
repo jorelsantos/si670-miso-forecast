@@ -52,7 +52,7 @@ Every day, the grid operator has to guess tomorrow's demand, hour by hour, befor
 - With only 5 heat-wave days, treat this as a warning sign, not a precise rate.
 
 ## DRIFT
-- In 2025 all three models guessed too low, month after month, even overnight when base load shows.
+- In 2025 my best model guessed too low in every month, even overnight, and the other two models mostly did too.
 - This is consistent with an upward load shift; weather and other loads not ruled out.
 - The biggest misses came in extreme-weather months, so I do not claim data centers caused it.
 
@@ -71,7 +71,7 @@ Every day, the grid operator has to guess tomorrow's demand, hour by hour, befor
 Demand rises in both cold and heat. Each dot is one day, 2021 to 2024.
 
 ## CAPTION_fig2
-A July 2025 heat week: my model follows the shape but misses the highest peaks.
+Five hot July 2025 days around the summer peak, actual vs. my model vs. MISO's forecast.
 
 ## CAPTION_fig3
 2025 error (MAPE) for each method. Lower is better.
