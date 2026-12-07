@@ -4,3 +4,4 @@ data/clean/*.csv
 __pycache__/
 .pytest_cache/
 *.zip
+docs/REQUIREMENTS.md

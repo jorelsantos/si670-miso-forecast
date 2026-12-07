@@ -27,6 +27,7 @@ The clean tables in `data/clean/` are committed, so the pipeline runs without th
 - `run/`: pipeline entry scripts.
 - `tests/`: data integrity, leakage, and model tests.
 - `results/`: result tables. `reports/`: figures, poster, report.
-- `docs/`: requirements checklist, plan, decisions log.
+- `docs/`: plan, decisions log, locked targets.
+- `LICENSE`: MIT (code only).
 
 - Jor-El Santos reviewed the code and the results. The poster and report text are his own words.

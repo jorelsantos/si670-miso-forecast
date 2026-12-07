@@ -56,3 +56,7 @@ Decided in plan v3 before the 2025 test. After the frozen test, the best model (
 ## 2026 stress test (optional, beyond the proposal)
 
 Frozen models (trained 2021-2024, frozen parameters, no tuning) applied to Jan 1 - Dec 4, 2026 (8,047 usable hours with an EIA forecast). No new download. Results: `results/stress_2026_scores.csv`. Not part of the locked targets.
+
+## Public repo history note (Dec 6, 2026)
+
+The repo is public. `docs/REQUIREMENTS.md` (course requirements checklist) was removed from the tree and added to `.gitignore`; a copy is kept off the repo. Personal notes, course links, and local machine paths were replaced in `docs/PLAN.md`. Both remain in git history. They hold no secrets, so history is not rewritten, by choice.
