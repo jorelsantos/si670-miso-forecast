@@ -54,3 +54,7 @@ slices:
 .PHONY: stress2026
 stress2026:
 	$(PY) run/42_stress2026.py
+
+.PHONY: figures
+figures:
+	$(PY) run/50_figures.py

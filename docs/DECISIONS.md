@@ -60,3 +60,10 @@ Frozen models (trained 2021-2024, frozen parameters, no tuning) applied to Jan 1
 ## Public repo history note (Dec 6, 2026)
 
 The repo is public. `docs/REQUIREMENTS.md` (course requirements checklist) was removed from the tree and added to `.gitignore`; a copy is kept off the repo. Personal notes, course links, and local machine paths were replaced in `docs/PLAN.md`. Both remain in git history. They hold no secrets, so history is not rewritten, by choice.
+
+## Figures (U2, Dec 6, 2026)
+
+- `make figures` (run/50_figures.py) reads saved results only; it never refits or rescores.
+- fig1 plots same-day daily mean temperature against daily mean demand for 2021 to 2024. It is a descriptive plot, not a model input (models use prior-day temperature only).
+- fig2 shows Jul 26 to Jul 30, 2025 (5 days), the longest run of complete days around the July peak. Missing demand on Jul 24 removes Jul 24 to 25 and one Jul 31 hour from the usable rows.
+- Figures carry axis labels and units only. Captions and claims are the author's.
