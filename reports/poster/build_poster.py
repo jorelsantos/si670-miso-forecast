@@ -17,17 +17,17 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from miso.poster_layout import LINE, height_in, text_width_in  # noqa: E402
-from miso.poster_style import PALETTE, SIZES  # noqa: E402
+from miso.poster_layout import LINE, height_in, segments, text_width_in, wrap_rich  # noqa: E402
+from miso.poster_style import PALETTE, SERIES, SIZES  # noqa: E402
 
 HERE = ROOT / "reports/poster"
 FIGS = ROOT / "reports/figures/poster"
 OUT = HERE / "poster.pptx"
 QR_URL = "https://github.com/jorelsantos/si670-miso-forecast/blob/main/reports/poster/SOURCES.md"
 REPO_SHORT = "github.com/jorelsantos/si670-miso-forecast"
-TITLE_CHOICE = 1  # Jor-El picks; option 1 until then
 
 C = {k: RGBColor.from_string(v.lstrip("#")) for k, v in PALETTE.items()}
+C["me"], C["miso"] = C["blue"], C["maize_dark"]  # text color keys for my model and MISO
 TEXT, DISPLAY = "Inter", "Inter Display"
 PT = dict(title=120, subtitle=40, author=48, affil=30, header=56, chip=40, hero_value=170, hero_label=32,
           hero_ctx=26, call_value=120, call_label=28, call_ctx=26, body=28, caption=26, refs=20)
@@ -105,13 +105,31 @@ def textbox(name, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT)
         P.line_spacing = Pt(p["size"] * p.get("line", LINE))
         P.space_before = Pt(p.get("space_before", 0))
         P.space_after = Pt(0)
-        r = P.add_run()
-        r.text = p["text"]
-        f = r.font
-        f.name = p.get("family", TEXT)
-        f.size = Pt(p["size"])
-        f.bold = p.get("bold", False)
-        f.color.rgb = p.get("color", C["ink"])
+        # Multi-run paragraphs support **bold** markup. Single-line paragraphs
+        # (titles, big numbers) keep one run so the app never re-wraps them.
+        marl = BULLET_INDENT if p.get("bullet") else 0
+        fam = p.get("family", TEXT)
+        lines = wrap_rich(p["text"], p["size"], w - marl, fam, p.get("bold", False))
+        if len(lines) == 1:
+            for t, b, key in segments(p["text"], p.get("bold", False)):
+                r = P.add_run()
+                r.text = t
+                r.font.name = fam
+                r.font.size = Pt(p["size"])
+                r.font.bold = b
+                r.font.color.rgb = C[key] if key else p.get("color", C["ink"])
+        else:
+            for li, line in enumerate(lines):
+                if li:
+                    P.add_line_break()
+                for ui, unit in enumerate(line):
+                    for pi, (word, b, key) in enumerate(unit):
+                        r = P.add_run()
+                        r.text = (" " if ui and pi == 0 else "") + word
+                        r.font.name = fam
+                        r.font.size = Pt(p["size"])
+                        r.font.bold = b
+                        r.font.color.rgb = C[key] if key else p.get("color", C["ink"])
         if p.get("bullet"):
             pPr = P._p.get_or_add_pPr()
             pPr.set("marL", str(Inches(BULLET_INDENT)))
@@ -129,7 +147,8 @@ def measure(paras, w):
     total = 0.0
     for p in paras:
         ww = w - (BULLET_INDENT if p.get("bullet") else 0)
-        total += height_in(p["text"], p["size"], ww, p.get("family", TEXT), p.get("bold", False), p.get("line", LINE)) + p.get("space_before", 0) / 72
+        nl = len(wrap_rich(p["text"], p["size"], ww, p.get("family", TEXT), p.get("bold", False)))
+        total += nl * p["size"] * p.get("line", LINE) / 72 + p.get("space_before", 0) / 72
     return total
 
 
@@ -176,12 +195,13 @@ class Column:
                 [dict(text=title, size=PT["header"], bold=True, family=DISPLAY, color=color or C["blue"])])
         self.y += max(d, h) + 0.4
 
-    def figure(self, key, caption):
+    def figure(self, key, title, note):
         w, h = SIZES[key]
+        self.text(f"Chart title {key}", [dict(text=title, size=PT["body"], bold=True, color=C["ink"])], gap_after=0.12)
         pic = SH.add_picture(str(FIGS / f"{key}.png"), Inches(self.x), Inches(self.y), Inches(w), Inches(h))
         pic.name = f"Figure {key}"
-        self.y += h + 0.15
-        self.text(f"Caption {key}", [dict(text=caption, size=PT["caption"], color=C["gray_text"])])
+        self.y += h + 0.1
+        self.text(f"Caption {key}", [dict(text=note, size=PT["caption"], color=C["gray_text"])])
 
     def callout(self, hid, value_color):
         hd = hero(hid)
@@ -208,9 +228,10 @@ class Column:
 # ---------- title band ----------
 rect("BG title band", 0, 0, PAGE_W, BAND_H, C["blue"])
 rect("BG maize rule", 0, BAND_H, PAGE_W, 0.15, C["maize"])
-title = re.sub(r"^\d\.\s*", "", S["TITLE_OPTIONS"][TITLE_CHOICE - 1])
+title_lines = S["TITLE"]
+title = " ".join(title_lines)
 TW = 8 * COL + 7 * GUT
-tp = [dict(text=title, size=PT["title"], bold=True, family=DISPLAY, color=C["white"], line=1.05)]
+tp = [dict(text=t, size=PT["title"], bold=True, family=DISPLAY, color=C["white"], line=1.05) for t in title_lines]
 th = measure(tp, TW) + 0.06
 sp = [dict(text=para("SUBTITLE"), size=PT["subtitle"], color=RGBColor.from_string("D6DEE8"))]
 sh = measure(sp, TW) + 0.06
@@ -227,7 +248,7 @@ textbox("Author", AX, (BAND_H - ah) / 2, AW, ah, ap)
 # ---------- hero band ----------
 HERO_TOP, HERO_H = BAND_H + 0.15 + 0.5, 4.8
 CARD_W = 4 * COL + 3 * GUT
-for i, (hid, col) in enumerate([("H1", C["blue"]), ("H2", C["maize_dark"]), ("H3", C["ink"])]):
+for i, (hid, col) in enumerate([("H1", C["blue"]), ("H2", C["maize_dark"]), ("H3", C["blue"])]):
     hd = hero(hid)
     x = M + i * (CARD_W + GUT)
     rect(f"BG hero card {hid}", x, HERO_TOP, CARD_W, HERO_H, C["panel"], rounded=True)
@@ -253,7 +274,7 @@ c1.header(1, "The question")
 c1.text("Body problem", [dict(text=para("PROBLEM"), size=PT["body"])])
 c1.text("Body why", body_paras(bullets("WHY_IT_MATTERS")), gap_after=SECTION)
 c1.header(2, "Data and method")
-c1.figure("fig1", para("CAPTION_fig1"))
+c1.figure("fig1", *S["CHART_fig1"])
 c1.text("Body data", body_paras(bullets("DATA")))
 c1.text("Body method", body_paras(bullets("METHOD")))
 c1.check()
@@ -261,19 +282,19 @@ c1.check()
 # ---------- column 2: results ----------
 c2 = Column(1)
 c2.header(3, "Results")
-c2.figure("fig3", para("CAPTION_fig3"))
+c2.figure("fig3", *S["CHART_fig3"])
 c2.text("Body results", body_paras(bullets("RESULTS")), gap_after=BLOCK + 0.15)
-c2.figure("fig2", para("CAPTION_fig2"))
+c2.figure("fig2", *S["CHART_fig2"])
 c2.check()
 
 # ---------- column 3: limits, drift ----------
 c3 = Column(2)
 c3.header(4, "Limits")
-c3.callout("H5", C["ink"])
+c3.callout("H5", C["blue"])
 c3.text("Body limits", body_paras(bullets("LIMITS")), gap_after=SECTION)
 c3.header(5, "Drift in 2025")
 c3.callout("H4", C["blue"])
-c3.figure("fig4", para("CAPTION_fig4"))
+c3.figure("fig4", *S["CHART_fig4"])
 c3.text("Body drift", body_paras(bullets("DRIFT")))
 c3.check()
 
@@ -283,7 +304,7 @@ dte_top = STORY_TOP
 c4 = Column(3, x=x4 + PAD, w=STORY_W - 2 * PAD, top=dte_top + PAD)
 bg_dte = rect("BG DTE panel", x4, dte_top, STORY_W, 1, C["maize_tint"], rounded=True)
 c4.header(6, "DTE corner: your bill")
-c4.callout("H6", C["blue"])
+c4.callout("H6", C["ink"])
 c4.text("Body DTE", body_paras(bullets("DTE_CORNER")), gap_after=0)
 bg_dte.height = Inches(c4.y + PAD - dte_top)
 con_top = c4.y + PAD + SECTION

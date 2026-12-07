@@ -49,7 +49,7 @@ def fig1():
     t = df[[f"temp_f_{s}" for s in STATIONS]].mean(axis=1)
     d = pd.DataFrame({"date": df["timestamp_central"].dt.date, "t": t, "y": df["demand_mw"]}).groupby("date").mean()
     fig, ax = new("fig1")
-    ax.scatter(d["t"], d["y"] / 1000, s=28, alpha=0.35, color=PALETTE["blue"], edgecolor="none")
+    ax.scatter(d["t"], d["y"] / 1000, s=28, alpha=0.35, color=PALETTE["gray_text"], edgecolor="none")
     ax.set_xlabel("Daily mean temperature, 7 airports (\u00b0F)")
     ax.set_ylabel("Demand (GW)")
     ax.grid(axis="x")

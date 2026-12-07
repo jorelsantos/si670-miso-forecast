@@ -45,10 +45,10 @@ ANNOT_PT = 26
 DPI = 300
 # Placed size on the poster, inches (width, height). One story column is 11.05 in.
 SIZES = {
-    "fig1": (11.05, 4.4),
-    "fig3": (11.05, 7.6),
-    "fig2": (11.05, 7.0),
-    "fig4": (11.05, 4.8),
+    "fig1": (11.05, 3.9),
+    "fig3": (11.05, 7.0),
+    "fig2": (11.05, 6.3),
+    "fig4": (11.05, 4.5),
 }
 
 

@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT = ROOT / "reports/poster/poster_text.md"
 DTE = ROOT / "reports/poster/dte_corner_facts.md"
 
-REQUIRED = ["TITLE_OPTIONS", "SUBTITLE", "AUTHOR", "AFFILIATION", "HERO", "PROBLEM", "WHY_IT_MATTERS",
+REQUIRED = ["TITLE", "SUBTITLE", "AUTHOR", "AFFILIATION", "HERO", "PROBLEM", "WHY_IT_MATTERS",
             "DATA", "METHOD", "RESULTS", "LIMITS", "DRIFT", "DTE_CORNER", "CONCLUSIONS",
-            "CAPTION_fig1", "CAPTION_fig2", "CAPTION_fig3", "CAPTION_fig4", "CAPTION_fig6",
+            "CHART_fig1", "CHART_fig2", "CHART_fig3", "CHART_fig4",
             "QR_CAPTION", "REFERENCES_SHORT"]
-NOT_COUNTED = {"TITLE_OPTIONS", "REFERENCES_SHORT", "AFFILIATION"}
-NO_NUMBER_CHECK = {"REFERENCES_SHORT", "AFFILIATION", "TITLE_OPTIONS"}
+NOT_COUNTED = {"TITLE", "REFERENCES_SHORT", "AFFILIATION"}
+NO_NUMBER_CHECK = {"REFERENCES_SHORT", "AFFILIATION", "TITLE"}
 # Plain counts and units that are design facts, not results (hours, window ends, interval level).
 ALLOWED_INTS = {1, 3, 5, 7, 10, 24, 95}
 DRIFT_PHRASE = "consistent with an upward load shift; weather and other loads not ruled out"
@@ -43,7 +43,7 @@ def test_all_sections_present():
     s = sections()
     missing = [k for k in REQUIRED if not s.get(k)]
     assert not missing, missing
-    assert len(re.findall(r"^\d\. ", s["TITLE_OPTIONS"], re.M)) == 3
+    assert 1 <= len(s["TITLE"].splitlines()) <= 2, "title is one string on at most 2 lines"
 
 
 def test_six_hero_cards():
@@ -83,3 +83,18 @@ def test_every_number_traces_to_a_sheet():
             if not any(round(x, dp) == val for x in known):
                 bad.append(f"{k}: {tok}")
     assert not bad, bad
+
+
+def test_markup_is_balanced():
+    text = TEXT.read_text()
+    assert text.count("**") % 2 == 0
+    assert len(re.findall(r"\{(me|miso)\|", text)) == len(re.findall(r"\{(?:me|miso)\|[^{}]*\}", text))
+
+
+def test_color_keys_match_series():
+    from miso import poster_style
+
+    assert poster_style.SERIES["hgb"] == poster_style.PALETTE["blue"]
+    assert poster_style.SERIES["eia_df"] == poster_style.PALETTE["maize_dark"]
+    for m in ("baseline_24", "baseline_168", "ridge", "knn"):
+        assert poster_style.SERIES[m] == poster_style.PALETTE["gray_series"], m

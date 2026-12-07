@@ -1,9 +1,10 @@
 # Poster text
 
-## TITLE_OPTIONS
-1. How Close Can Machine Learning Get to the Grid's Own Forecast?
-2. 2.64% Off: Forecasting Tomorrow's Electricity Demand for the Midwest Grid
-3. Three Models vs. the Grid Operator: Forecasting Next-Day Power Demand
+The title is one string; a line break in the file is a line break on the poster.
+
+## TITLE
+Can My Model Match the
+Grid's Own Forecast?
 
 ## SUBTITLE
 Next-day hourly electricity demand for MISO, the grid that runs from Minnesota to Louisiana
@@ -16,71 +17,66 @@ University of Michigan School of Information · SI 670 Applied Machine Learning 
 
 ## HERO
 - H1 | 2.64% | My best model's error | Gradient boosting on 8,691 hours of 2025, scored once
-- H2 | 2.38% | MISO's own forecast | The professionals still win, by 0.26 points
-- H3 | 37% | Less error than "same hour yesterday" | From 4.16% down to 2.64%
+- H2 | 2.38% | MISO's own forecast | 0.26 points below my model's error
+- H3 | 37% | Less error than "same hour yesterday" | My model 2.64%, same hour yesterday 4.16%
 - H4 | +699 MW | Average under-forecast in 2025 | 95% interval +450 to +948 MW, above zero in 12 of 12 months
-- H5 | 7.20% | Error on heat-wave days | vs 4.03% for "same hour yesterday" (n = 5 days)
-- H6 | 86 of 87 | Summer weekday peaks inside DTE's 3 to 7 PM window | MISO-wide daily peaks, June to September 2025
+- H5 | 7.20% | Error on heat-wave days | vs 4.03% for "same hour yesterday", n = 5 days
+- H6 | 86 of 87 | Summer weekday peaks inside DTE's 3 to 7 PM window | MISO-wide daily peaks, June to September 2025
 
 ## PROBLEM
-Every day, the grid operator has to guess tomorrow's demand, hour by hour, before it decides which power plants to turn on. I asked: with only public data known at midnight, how close can three machine learning models get to MISO's own day-ahead forecast?
+Every day, the grid operator has to guess tomorrow's demand, hour by hour, before it decides which power plants to turn on. I trained three machine learning models on public data known at midnight and compared them with MISO's own day-ahead forecast.
 
 ## WHY_IT_MATTERS
-- Electricity is hard to store, so supply must match demand every second.
-- Big plants need time to start, so operators commit them a day ahead.
-- Guess too low on a hot day and the grid needs expensive last-minute power.
+- Grids store almost no electricity, so supply must match demand every second.
+- Large plants take hours to start, so operators commit them a day ahead. A forecast that is too low on a hot day forces expensive last-minute power.
 
 ## DATA
-- EIA-930: hourly MISO demand and MISO's day-ahead forecast, 2021 to 2025.
-- Hourly temperature from 7 airports, Minneapolis to New Orleans (NOAA, IEM).
-- Train on 2021 to 2024. Test on 2025, scored once.
+- Hourly demand and MISO's own day-ahead forecast come from EIA-930, 2021 to 2025. Hourly temperature comes from 7 airports between Minneapolis and New Orleans.
+- I trained on 2021 to 2024 and tested on 2025. I scored the test year once.
 
 ## METHOD
-- Inputs known at midnight only: demand 24 h and one week earlier, yesterday's temperatures, and the calendar.
-- Three model families: ridge regression, gradient boosting, and k-nearest neighbors.
-- Two naive baselines: same hour yesterday and same hour last week.
-- Time-ordered cross-validation, leakage tests, and success targets locked before the test.
+- Each model sees only what is known at midnight: demand 24 hours and one week earlier, yesterday's temperatures, and the calendar.
+- I compared ridge regression, gradient boosting, and k-nearest neighbors with two naive baselines: same hour yesterday and same hour last week.
+- I tuned with time-ordered cross-validation, tested for leakage, and locked the success targets before the test.
 
 ## RESULTS
 - All three models beat both baselines. Gradient boosting was best.
-- MISO's forecast still wins. It uses weather forecasts; my models only know yesterday's weather.
-- Every success target I locked in before testing was met.
+- {miso|MISO's forecast} is still more accurate. It uses weather forecasts, while my models see only yesterday's weather.
+- I met every success target I locked in before testing.
 
 ## LIMITS
-- On the hottest days, the models do worse than copying yesterday.
-- They only see yesterday's temperature, and tree models cannot predict above what they saw in training.
-- With only 5 heat-wave days, treat this as a warning sign, not a precise rate.
+- Gradient boosting cannot predict above the highest demand it saw in training, and it sees only yesterday's temperature.
+- 2025 had only **5 heat-wave days**, so this result is a warning sign, not a precise rate.
 
 ## DRIFT
-- In 2025 my best model guessed too low in every month, even overnight, and the other two models mostly did too.
+- In 2025 {me|my model} forecast too low in every month, even overnight. The other two models forecast too low in most months.
 - This is consistent with an upward load shift; weather and other loads not ruled out.
-- The biggest misses came in extreme-weather months, so I do not claim data centers caused it.
+- The data show total load only, so I cannot tie the shift to data centers.
 
 ## DTE_CORNER
-- DTE's standard plan, Time of Day, charges more on weekdays from 3 to 7 PM.
-- Summer base rate: 24.13¢ per kWh at peak, 18.44¢ off-peak.
-- One dryer load (about 3 kWh) at 5 PM costs about 17¢ more than at 10 PM.
-- Run heavy loads after 7 PM: you save money and ease the grid at its peak.
+- DTE's standard Time of Day plan charges more on weekdays from 3 to 7 PM. The summer base rate is 24.13¢ per kWh at peak and 18.44¢ off-peak.
+- A dryer load of about 3 kWh costs about 17¢ more at 5 PM than at 10 PM.
+- Run heavy loads after 7 PM to pay less and use less power during the grid's peak.
 
 ## CONCLUSIONS
-- Simple models on public data get within 0.26 points of the grid operator.
-- The remaining gap is weather: weather forecasts are the next input to add.
-- If demand keeps rising, models trained on the past will keep guessing low, so retrain often.
+- **My best model**, trained on public data, is within **0.26 points** of MISO's forecast. The gap may come from weather forecasts, which my models did not use.
+- If demand keeps rising, a model trained on past years will keep forecasting low until I retrain it on recent data.
 
-## CAPTION_fig1
-Demand rises in both cold and heat. Each dot is one day, 2021 to 2024.
+## CHART_fig1
+Demand rises in both cold and heat.
+Each dot is one day, 2021 to 2024.
 
-## CAPTION_fig2
-Five hot July 2025 days around the summer peak, actual vs. my model vs. MISO's forecast.
+## CHART_fig2
+My model was too low at the late-July peaks.
+Hourly demand over five days around the July 2025 peak.
 
-## CAPTION_fig3
-2025 error (MAPE) for each method. Lower is better.
+## CHART_fig3
+{miso|MISO's forecast} has **0.26 points** less error than {me|my model}.
+MAPE is the average error as a percent of actual demand.
 
-## CAPTION_fig4
-Monthly average error in 2025, actual minus forecast, with 95% intervals. Above zero means the forecast was too low.
-
-## CAPTION_fig6
-Error on all hours, the top 5% demand hours, and heat-wave days.
+## CHART_fig4
+My model forecast too low in every month of 2025.
+Mean of actual minus forecast each month, with 95% intervals.
 
 ## QR_CAPTION
 Code, data, and every source
