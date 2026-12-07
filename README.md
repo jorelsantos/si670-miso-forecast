@@ -64,7 +64,6 @@ make peak-window  # share of 2025 MISO daily peaks in DTE's 3 to 7 PM window
 - `reports/figures/`: figures and tables. `reports/poster/`: poster outline and DTE fact sheet.
 - `docs/`: plan, decisions log (`DECISIONS.md`), locked targets.
 
-- Jor-El Santos reviewed the code and the results. The poster and report text are his own words.
 
 ## License
 - Code: MIT, see `LICENSE`.

@@ -1,4 +1,4 @@
-# Report support pack (outline only, no report text)
+# Report support pack (outline, hints, numbers)
 
 - Due: Tue Dec 15, 2026, 11:59 PM ET, PDF in Canvas (the author submits).
 - Length: at least 6 pages single-spaced, 12 pt, not counting figures, tables, references; aim for at most 7. Appendices allowed.

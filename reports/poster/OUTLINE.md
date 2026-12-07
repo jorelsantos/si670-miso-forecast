@@ -1,4 +1,4 @@
-# Poster support pack (outline only, no poster text)
+# Poster support pack (outline, numbers, facts)
 
 - Poster: 48 in wide x 36 in tall. Session Thu Dec 10, 2026, Leinweber Dow room. Arrive 1:30 PM ET; public event 2 to 4 PM ET; business casual.
 - Print order target: Tue Dec 8, 2026, 12:00 PM ET, ITS Campus Computing, Fishbowl (Angell Hall) pickup.
@@ -80,7 +80,7 @@
 - HGB 2025 months above 0 / interval above 0: 12 / 4 of 12 (results/drift_monthly_2025.csv)
 - DTE window share of 2025 summer weekday MISO peaks: 86 of 87 (98.9%) (results/dte_peak_window.json)
 
-## 4. Framing facts (bullets; the author writes the wording)
+## 4. Framing facts (bullets; poster wording lives in poster_text.md)
 
 ### F1. EIA beats the models on 2025
 - HGB 2.639% MAPE vs EIA 2.382% on the same 8,691 hours; gap 0.258 points.
