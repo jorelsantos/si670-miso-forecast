@@ -55,6 +55,7 @@
 - HGB 2025 MAPE: 2.639% (results/test_2025_scores.csv)
 - EIA day-ahead 2025 MAPE: 2.382% (results/test_2025_scores.csv)
 - Gap HGB minus EIA: 0.258 points (results/test_2025_scores.csv)
+- HGB error reduction vs same hour yesterday: 36.6% (results/test_2025_scores.csv)
 - Ridge 2025 MAPE: 3.009% (results/test_2025_scores.csv)
 - k-NN 2025 MAPE: 2.968% (results/test_2025_scores.csv)
 - Same hour yesterday 2025 MAPE: 4.163% (results/test_2025_scores.csv)

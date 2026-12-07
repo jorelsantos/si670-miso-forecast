@@ -48,6 +48,7 @@ SPEC = [
     ("HGB 2025 MAPE", lambda: f"{_score('hgb'):.3f}%", "results/test_2025_scores.csv"),
     ("EIA day-ahead 2025 MAPE", lambda: f"{_score('eia_df'):.3f}%", "results/test_2025_scores.csv"),
     ("Gap HGB minus EIA", lambda: f"{_score('hgb') - _score('eia_df'):.3f} points", "results/test_2025_scores.csv"),
+    ("HGB error reduction vs same hour yesterday", lambda: f"{(1 - _score('hgb') / _score('baseline_24')) * 100:.1f}%", "results/test_2025_scores.csv"),
     ("Ridge 2025 MAPE", lambda: f"{_score('ridge'):.3f}%", "results/test_2025_scores.csv"),
     ("k-NN 2025 MAPE", lambda: f"{_score('knn'):.3f}%", "results/test_2025_scores.csv"),
     ("Same hour yesterday 2025 MAPE", lambda: f"{_score('baseline_24'):.3f}%", "results/test_2025_scores.csv"),
