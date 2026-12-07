@@ -115,6 +115,8 @@
 
 ## 6. Q&A prep (speaker-note bullet facts, with the file that proves each)
 
+- Background facts with sources (why day-ahead, 2003 blackout, data centers): `reports/poster/QA_PREP.md`.
+
 1. How do you know there is no leakage?
    - Every lag is 24 h or more; temperature is prior-day only.
    - Test plants future values and checks the features do not change; a deliberately leaky 1 h lag must fail.
