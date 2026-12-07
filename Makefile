@@ -55,12 +55,16 @@ slices:
 stress2026:
 	$(PY) run/42_stress2026.py
 
-.PHONY: figures figures-poster
+.PHONY: figures figures-poster poster
 figures:
 	$(PY) run/50_figures.py
 
 figures-poster:
 	$(PY) run/52_poster_figures.py
+
+poster:
+	$(PY) reports/poster/build_poster.py
+	soffice --headless --convert-to pdf --outdir reports/poster reports/poster/poster.pptx
 
 .PHONY: peak-window
 peak-window:

@@ -6,6 +6,7 @@ holidays==0.110
 iniconfig==2.3.1
 joblib==1.6.0
 kiwisolver==1.5.1
+lxml==6.2.1
 matplotlib==3.11.2
 narwhals==2.30.0
 numpy==2.5.5
@@ -18,7 +19,11 @@ pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
 python-dateutil==4.0.0
+python-pptx==1.0.2
 scikit-learn==1.9.1
 scipy==1.18.1
+segno==1.6.6
 threadpoolctl==3.8.0
+typing-extensions==4.16.0
 tzdata==2026.6
+xlsxwriter==3.3.5

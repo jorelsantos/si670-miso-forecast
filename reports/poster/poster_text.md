@@ -85,11 +85,11 @@ Error on all hours, the top 5% demand hours, and heat-wave days.
 ## QR_CAPTION
 Code, data, and every source
 
+
 ## REFERENCES_SHORT
-1. Hong, Pinson, Fan. Global Energy Forecasting Competition 2012. Int. J. Forecasting, 2014.
-2. Hong, Fan. Probabilistic electric load forecasting: a tutorial review. Int. J. Forecasting, 2016.
-3. Pedregosa et al. Scikit-learn: Machine Learning in Python. JMLR, 2011.
-4. U.S. EIA. Hourly Electric Grid Monitor (EIA-930).
-5. NOAA NCEI Integrated Surface Database; Iowa Environmental Mesonet ASOS archive.
-6. Shehabi et al. 2024 United States Data Center Energy Usage Report. LBNL, 2024.
-7. DTE Electric Rate Book and Residential Pricing Options, 2026. Full links: QR code.
+1. Hong, Pinson, Fan. GEFCom2012. Int. J. Forecasting, 2014.
+2. Hong, Fan. Probabilistic load forecasting review. Int. J. Forecasting, 2016.
+3. Pedregosa et al. Scikit-learn. JMLR, 2011.
+4. U.S. EIA-930 Grid Monitor; NOAA ISD; Iowa Environmental Mesonet.
+5. Shehabi et al. U.S. Data Center Energy Usage Report. LBNL, 2024.
+6. DTE Rate Book and Residential Pricing Options, 2026. All links: QR code.
