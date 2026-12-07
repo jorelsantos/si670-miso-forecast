@@ -135,7 +135,7 @@ def fig4(dm):
     ax.axhline(0, color=PALETTE["ink"], lw=1.8)
     ax.set_xticks(months)
     ax.set_xticklabels(["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"])
-    ax.set_ylabel("Actual minus forecast (MW)")
+    ax.set_ylabel("Under-forecast (MW)")
     ax.set_xlim(0.5, 14.6)
     last = d.iloc[-1]
     end_label(ax, 12.15, last["mean_resid_mw"], "My model", SERIES["hgb"], dy=14)

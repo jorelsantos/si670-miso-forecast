@@ -57,9 +57,9 @@ Every day, the grid operator has to guess tomorrow's demand, hour by hour, befor
 - The biggest misses came in extreme-weather months, so I do not claim data centers caused it.
 
 ## DTE_CORNER
-- Most Ann Arbor renters are on DTE's Time of Day plan: peak is 3 to 7 PM on weekdays.
-- Summer peak costs 24.13¢ per kWh; off-peak costs 18.44¢.
-- A 3 kWh dryer load at 5 PM costs about 17¢ more than at 10 PM.
+- DTE's standard plan, Time of Day, charges more on weekdays from 3 to 7 PM.
+- Summer base rate: 24.13¢ per kWh at peak, 18.44¢ off-peak.
+- One dryer load (about 3 kWh) at 5 PM costs about 17¢ more than at 10 PM.
 - Run heavy loads after 7 PM: you save money and ease the grid at its peak.
 
 ## CONCLUSIONS
