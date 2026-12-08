@@ -71,7 +71,7 @@ My model was too low at the late-July peaks.
 Hourly demand over five days around the July 2025 peak.
 
 ## CHART_fig3
-{miso|MISO's forecast} has **0.26 points** less error than {me|my model}.
+MISO's forecast has 0.26 points less error.
 MAPE is the average error as a percent of actual demand.
 
 ## CHART_fig4
