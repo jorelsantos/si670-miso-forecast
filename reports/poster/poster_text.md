@@ -81,7 +81,6 @@ Mean of actual minus forecast each month, with 95% intervals.
 ## QR_CAPTION
 Code, data, and every source
 
-
 ## REFERENCES_SHORT
 1. Hong, Pinson, Fan. GEFCom2012. Int. J. Forecasting, 2014.
 2. Hong, Fan. Probabilistic load forecasting review. Int. J. Forecasting, 2016.

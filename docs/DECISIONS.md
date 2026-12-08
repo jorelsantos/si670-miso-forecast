@@ -1,6 +1,6 @@
 # Decisions log
 
-Defaults from plan v3 (docs/PLAN.md section 6). Status "default" until changed; any change is logged here with a date.
+Defaults from the project plan, section 6. Status "default" until changed; any change is logged here with a date.
 
 | ID | Decision | Status |
 |---|---|---|
@@ -67,5 +67,3 @@ The repo is public. `docs/REQUIREMENTS.md` (course requirements checklist) was r
 - fig1 plots same-day daily mean temperature against daily mean demand for 2021 to 2024. It is a descriptive plot, not a model input (models use prior-day temperature only).
 - fig2 shows Jul 26 to Jul 30, 2025 (5 days), the longest run of complete days around the July peak. Missing demand on Jul 24 removes Jul 24 to 25 and one Jul 31 hour from the usable rows.
 - Figures carry axis labels and units only. Captions and claims are the author's.
-
-

@@ -62,8 +62,7 @@ make peak-window  # share of 2025 MISO daily peaks in DTE's 3 to 7 PM window
 - `tests/`: tests run by `make test`.
 - `results/`: result tables and saved predictions.
 - `reports/figures/`: figures and tables. `reports/poster/`: poster outline and DTE fact sheet.
-- `docs/`: plan, decisions log (`DECISIONS.md`), locked targets.
-
+- `docs/`: decisions log (`DECISIONS.md`), locked targets.
 
 ## License
 - Code: MIT, see `LICENSE`.

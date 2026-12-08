@@ -325,7 +325,7 @@ segno.make(QR_URL, error="m").save(str(qr_png), scale=20, border=1, dark=PALETTE
 pic = SH.add_picture(str(qr_png), Inches(x4), Inches(qr_y), Inches(QR_SIZE), Inches(QR_SIZE))
 pic.name = "QR code"
 qp = [dict(text=para("QR_CAPTION"), size=PT["refs"] + 4, bold=True, color=C["blue"]),
-      dict(text=REPO_SHORT, size=PT["refs"], color=C["gray_text"], space_before=6),
+      dict(text=REPO_SHORT, size=PT["refs"], color=C["gray_text"], space_before=6)]
 qw = STORY_W - QR_SIZE - 0.4
 qh = measure(qp, qw) + 0.06
 textbox("QR caption", x4 + QR_SIZE + 0.4, qr_y, qw, qh, qp)
