@@ -3,7 +3,6 @@ drift wording, and uses only numbers that trace to a tested sheet."""
 import re
 from pathlib import Path
 
-import pytest
 
 from test_outline_numbers import SPEC, _line
 

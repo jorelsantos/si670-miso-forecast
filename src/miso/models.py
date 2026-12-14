@@ -78,7 +78,7 @@ def _ridge(columns, alpha):
     return Pipeline([("pre", pre), ("model", Ridge(alpha=alpha))])
 
 
-def _hgb(columns, **params):
+def _hgb(**params):
     return HistGradientBoostingRegressor(
         categorical_features=CAT_COLS,
         early_stopping=False,
@@ -102,11 +102,12 @@ def _knn(columns, **params):
 
 def get_model(name: str, columns, **params):
     """Return an unfitted estimator for `name` in {'ridge', 'hgb', 'knn'}."""
+    if name not in DEFAULT_PARAMS:
+        raise ValueError(f"unknown model {name!r}")
     p = {**DEFAULT_PARAMS[name], **params}
     if name == "ridge":
         return _ridge(list(columns), p["alpha"])
     if name == "hgb":
-        return _hgb(list(columns), **p)
+        return _hgb(**p)
     if name == "knn":
         return _knn(list(columns), **p)
-    raise ValueError(f"unknown model {name!r}")

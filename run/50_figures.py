@@ -1,4 +1,4 @@
-"""Step 25 / U2: poster and report figures plus Markdown tables, from saved
+"""Poster and report figures plus Markdown tables, from saved
 results only. Reads the frozen predictions; never refits or rescores."""
 import json
 from pathlib import Path

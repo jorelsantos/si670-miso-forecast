@@ -76,10 +76,6 @@ def segments(text: str, bold=False):
     return out or [("", bold, None)]
 
 
-def rich_width_in(text: str, size_pt: float, family="Inter", bold=False) -> float:
-    return sum(text_width_in(t, size_pt, family, b) / WIDTH_SAFETY for t, b, _ in segments(text, bold)) * WIDTH_SAFETY
-
-
 def wrap_rich(text: str, size_pt: float, width_in: float, family="Inter", bold=False):
     """Greedy wrap that keeps **bold** markup. Returns lines; each line is a
     list of units; each unit is a list of (text, bold) pieces with no space

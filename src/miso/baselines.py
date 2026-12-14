@@ -10,7 +10,7 @@ def same_hour_last_week(X: pd.DataFrame) -> pd.Series:
 
 
 def same_hour_yesterday(X: pd.DataFrame) -> pd.Series:
-    """Demand at the same hour 24 h earlier (reviewer 2 baseline)."""
+    """Demand at the same hour 24 h earlier (the stronger baseline)."""
     return X["demand_lag24h"]
 
 

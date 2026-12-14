@@ -1,6 +1,5 @@
 """Guards on the clean data: time index, row counts, value ranges, split."""
 import numpy as np
-import pandas as pd
 import pytest
 
 from miso.data import STATIONS, add_split_cols, load_main

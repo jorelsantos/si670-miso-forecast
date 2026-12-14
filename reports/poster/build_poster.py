@@ -1,6 +1,6 @@
 """Build the 48 x 36 in poster (editable .pptx) from reports/poster/poster_text.md,
 the poster figures in reports/figures/poster/, and the design tokens in
-src/miso/poster_style.py. Layout follows the box design spec (DESIGN.md):
+src/miso/poster_style.py. Layout:
 title band, one hero band (H1 vs H2 vs H3), then 4 story columns.
 `make poster` runs this, then converts to PDF with LibreOffice."""
 import re
@@ -17,8 +17,8 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from miso.poster_layout import LINE, height_in, segments, text_width_in, wrap_rich  # noqa: E402
-from miso.poster_style import PALETTE, SERIES, SIZES  # noqa: E402
+from miso.poster_layout import LINE, segments, text_width_in, wrap_rich  # noqa: E402
+from miso.poster_style import PALETTE, SIZES  # noqa: E402
 
 HERE = ROOT / "reports/poster"
 FIGS = ROOT / "reports/figures/poster"

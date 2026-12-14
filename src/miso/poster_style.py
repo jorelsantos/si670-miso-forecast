@@ -1,5 +1,4 @@
-"""Poster design tokens (copied from the box design spec, DESIGN.md / tokens.json)
-and the matplotlib style for print-size poster figures. Figures are drawn at
+"""Poster design tokens and the matplotlib style for print-size poster figures. Figures are drawn at
 their exact placed size, so a font size here is the printed size."""
 import matplotlib
 

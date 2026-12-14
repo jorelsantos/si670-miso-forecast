@@ -1,4 +1,4 @@
-"""P4: print-size poster figure variants from saved results only (never refits,
+"""Print-size poster figure variants from saved results only (never refits,
 never rescores). Each figure is drawn at its exact placed size on the poster.
 Writes reports/figures/poster/*.png (300 dpi), *.pdf, and manifest.json with
 the size and the smallest font size in each figure."""

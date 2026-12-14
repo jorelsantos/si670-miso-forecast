@@ -1,4 +1,4 @@
-"""Error slices (E3) and demand drivers (E4) for 2025.
+"""Error slices and demand drivers for 2025.
 
 Slices use the saved frozen predictions. Drivers refit ridge and hgb on
 2021-2024 with the frozen parameters (deterministic, seed 670) only to read
