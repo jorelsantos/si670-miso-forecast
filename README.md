@@ -30,39 +30,98 @@ Next-day hourly electricity demand forecasting for the MISO grid (Midwest and So
 - Iowa Environmental Mesonet (IEM) ASOS archive, Iowa State University: https://mesonet.agron.iastate.edu/request/download.phtml . NOAA Global Hourly ends about Aug 25, 2025 for these stations, so IEM fills the rest of 2025 and all of 2026 (mean difference where both exist: 0.04 to 0.06 F).
 - Details, columns, gap report, and cleaning rules: `data/notes/DATA_README.md`.
 
-## How to reproduce
-Requires Python 3.11+, `uv`, and `make`. The clean tables in `data/clean/` and all results are committed, so every step below runs without the raw downloads.
+## How to run
+
+Tested on Python 3.12. The clean tables in `data/clean/` and all results are committed, so nothing below needs the raw downloads. `pytest.ini` adds `src` to the import path.
+
+### Grader steps (safe, change nothing important)
 
 ```
-make setup        # create .venv and install requirements.txt (pinned)
-make test         # data integrity, leakage, metrics, model, CV, hygiene, and number-check tests
-make baselines    # naive baselines on validation years 2022 to 2024
-make cv-default   # time-based CV with default parameters (3 expanding yearly folds)
-make cv-tuned     # small grids per model (the slowest step)
-make cv-summary   # CV table and frozen parameters (results/best_params.json)
-make score        # score the saved 2025 predictions and check the locked targets
-make strict       # 48 h lag variant (origin 10 AM the day before)
-make drift        # monthly residual drift with bootstrap intervals
-make drift-facts  # annual and overnight residuals, results/drift_facts.md
-make slices       # error slices and demand drivers
-make stress2026   # optional: frozen models on 2026 year to date (beyond the proposal)
-make figures      # poster and report figures and tables
-make peak-window  # share of 2025 MISO daily peaks in DTE's 3 to 7 PM window
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q                # 47 tests, under 10 seconds
 ```
 
-- `make final` fits on 2021 to 2024 and predicts 2025. It refuses to run because `results/preds_2025.parquet` exists: the frozen test runs once.
-- To rebuild the clean tables from the public sources (about 430 MB download), run the scripts in `data/scripts/` in order (01 to 04).
+- `make setup` and `make test` do the same with `uv` and `make`. They are optional.
+- The tests cover data integrity, leakage, metrics, models, CV folds, locked targets, and that every number in the README and the outline matches the results files.
+- The tests also run from a zip of the repo without `.git`.
+
+These steps rebuild derived files from saved results only. They give identical outputs (the PDFs differ only in their creation date, and the CV tables in a timing column). The run scripts import the package from `src`, so set `PYTHONPATH` first (Windows: `set PYTHONPATH=src`):
+
+```
+export PYTHONPATH=src
+python run/10_baselines.py                          # make baselines
+python run/20_cv.py --model ridge --grid default    # make cv-default (also hgb, knn); a few seconds
+python run/40_drift.py                              # make drift
+python run/43_drift_facts.py                        # make drift-facts
+python run/42_stress2026.py                         # make stress2026 (optional, beyond the proposal)
+python run/51_peak_window.py                        # make peak-window
+python run/50_figures.py                            # make figures
+```
+
+- `python -m pytest` does not need `PYTHONPATH`, because `pytest.ini` sets it.
+- The whole list above takes under 30 seconds.
+
+### Steps that overwrite frozen results (do not run for grading)
+
+The 2025 test year is frozen: models were fit on 2021 to 2024, parameters were frozen by CV, and 2025 was scored once. These commands rewrite committed result files, so run them only to audit the original work. Results are deterministic (seed 670), so a rerun should give the same files.
+
+| Command | Overwrites |
+|---|---|
+| `make cv-tuned` (run/20_cv.py --grid tuned, about 90 s) | results/cv_grid_*.csv, results/oof_*.parquet |
+| `make cv-summary` (run/21_cv_summary.py) | results/cv_summary.csv, results/best_params.json (the frozen parameters) |
+| `make final` (run/30_final.py) | results/preds_2025.parquet. It refuses to run while that file exists. |
+| `make score` (run/32_score.py) | results/test_2025_scores.csv, results/targets_check.json |
+| `make strict` (run/31_strict.py) | results/preds_2025_strict.parquet, results/test_2025_strict_scores.csv. It refits HGB. |
+| `make slices` (run/41_slices.py) | results/slices_2025.csv, results/slices_meta.json, results/drivers_*.csv. It refits ridge and HGB. |
+
+### Optional
+
+- `make poster` rebuilds the poster PPTX and converts it to PDF. It needs LibreOffice (`soffice`) and the Inter font.
+- `make figures-poster` (run/52_poster_figures.py) draws the print-size poster figures.
+- To rebuild the clean tables from the public sources (about 430 MB download), create `data/raw/` and run the scripts in `data/scripts/` in order (01 to 04). Script 04 also needs `pip install tabulate`. This path is not part of the tests.
+
+## Which script makes what
+
+| Output | Script | Location |
+|---|---|---|
+| Baseline scores on 2022 to 2024 | run/10_baselines.py | results/baselines_val.csv |
+| CV tables and out-of-fold predictions | run/20_cv.py | results/cv_default_*.csv, cv_grid_*.csv, oof_*.parquet |
+| CV summary and frozen parameters | run/21_cv_summary.py | results/cv_summary.csv, best_params.json |
+| 2025 predictions (runs once) | run/30_final.py | results/preds_2025.parquet |
+| 2025 scores and target check | run/32_score.py | results/test_2025_scores.csv, targets_check.json |
+| 48 h lag variant | run/31_strict.py | results/preds_2025_strict.parquet, test_2025_strict_scores.csv |
+| Monthly and annual drift | run/40_drift.py, run/43_drift_facts.py | results/drift_*.csv, drift_facts.md |
+| Error slices and demand drivers | run/41_slices.py | results/slices_2025.csv, slices_meta.json, drivers_*.csv |
+| 2026 year-to-date check | run/42_stress2026.py | results/stress_2026_scores.csv |
+| Share of daily peaks in DTE's 3 to 7 PM window | run/51_peak_window.py | results/dte_peak_window.json |
+| Figures 1 to 6 and result tables | run/50_figures.py | reports/figures/ (fig1 to fig6, tables.md) |
+| Print-size poster figures | run/52_poster_figures.py | reports/figures/poster/ |
+| Poster | reports/poster/build_poster.py | reports/poster/poster.pptx, poster.pdf |
+
+Figure map: fig1 demand vs temperature, fig2 a summer week, fig3 MAPE by model (the chart above), fig4 monthly drift, fig5 MAPE by hour, fig6 heat-wave and peak-hour slices.
+
+## Leakage rules
+
+- Forecast origin is 00:00 Central on the target day. Features are demand 24 h and 168 h earlier, the previous day's demand mean and temperature statistics, and calendar fields. No same-day temperature and no MISO forecast are used as inputs.
+- Tuning uses 3 expanding yearly folds on 2021 to 2024. No 2025 row is used for training or tuning. Scalers and encoders sit inside the model pipelines, so they are fit on training rows only.
+- `tests/test_leakage.py` changes future data and checks that no feature changes, catches a planted leak, and checks column names and the 2025 cutoff. `docs/DECISIONS.md` has the full rules and the locked targets.
+- Known small exceptions: on the November clock-change day each year, the 24 h lag for the 11 PM hour comes from midnight of the same day (5 hours in 2021 to 2025, 1 of them in the 2025 test). Short temperature gaps are filled by linear interpolation, and 21 filled gaps in 2021 to 2025 run past midnight. Neither was changed after the frozen test.
+- The 48 h lag variant is a comparison of an earlier forecast time (10 AM on the day before). It also moves the daily statistics from day D-1 to D-2.
 
 ## Repo map
 - `data/clean/`: clean hourly table 2021 to 2025 and 2026 year to date (parquet).
-- `data/scripts/`: download, clean and merge, and README/plot scripts.
+- `data/scripts/`: download, clean and merge, and data README scripts.
 - `data/notes/`: data README, gap report, stats, daily demand plot.
-- `src/miso/`: library code (data, features, baselines, models, CV, metrics, drift, slices, plots).
+- `src/miso/`: library code (data, features, baselines, models, CV, metrics, drift, slices, plots, poster layout and style).
 - `run/`: pipeline entry scripts (called by the make targets).
 - `tests/`: tests run by `make test`.
 - `results/`: result tables and saved predictions.
-- `reports/figures/`: figures and tables. `reports/poster/`: poster outline and DTE fact sheet.
-- `docs/`: decisions log (`DECISIONS.md`), locked targets.
+- `reports/figures/`: report figures and tables. `reports/figures/poster/`: print-size poster figures.
+- `reports/poster/`: poster (PPTX and PDF), its text, build script, and the Q&A and DTE fact sheets.
+- `reports/report/`: report outline and number sheet.
+- `docs/`: decisions log (`DECISIONS.md`) and locked targets.
 
 ## License
 - Code: MIT, see `LICENSE`.
