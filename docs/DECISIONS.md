@@ -11,7 +11,7 @@ Defaults from the project plan, section 6. Status "default" until changed; any c
 | D5 | System temperature = mean of available stations (7 stations, equal weights). | default |
 | D6 | `timestamp_utc` is the key; hour of day and calendar date use `timestamp_central`; splits use Central calendar years (train 2021 to 2024, test 2025). | default |
 | D7 | CV = 3 expanding yearly folds (validate 2022, 2023, 2024). Tuning metric = mean MAPE over folds. | default |
-| D8 | Repo = private GitHub `jorelsantos/si670-miso-forecast`; local git on the box is the source of truth; code is submitted as a .zip of the tagged commit. | default |
+| D8 | Repo = GitHub `jorelsantos/si670-miso-forecast`, public since Dec 6, 2026 (private before that); git history is the source of truth; code is submitted as a zip or the repo URL. | updated Dec 13, 2026 |
 | D9 | Seed = 670 for every random choice. | default |
 
 ## Locked success targets
@@ -51,7 +51,7 @@ Changes after this commit must be logged here with a reason, and reported as cha
 
 ## Strict-origin variant (pre-planned, not a re-tune)
 
-Decided in plan v3 before the 2025 test. After the frozen test, the best model (hgb) was refit with the same frozen parameters on `strict_10am` features (origin 10:00 Central on D-1; lags of 48 h and 168 h; day D-2 statistics). No new tuning. Scored on the 8,668 hours usable under both origins. Results: `results/test_2025_strict_scores.csv`.
+Decided before the 2025 test. After the frozen test, the best model (hgb) was refit with the same frozen parameters on `strict_10am` features (origin 10:00 Central on D-1; lags of 48 h and 168 h; day D-2 statistics). No new tuning. Scored on the 8,668 hours usable under both origins. Results: `results/test_2025_strict_scores.csv`.
 
 ## 2026 stress test (optional, beyond the proposal)
 
@@ -59,11 +59,11 @@ Frozen models (trained 2021-2024, frozen parameters, no tuning) applied to Jan 1
 
 ## Public repo history note (Dec 6, 2026)
 
-The repo is public. `docs/REQUIREMENTS.md` (course requirements checklist) was removed from the tree and added to `.gitignore`; a copy is kept off the repo. Personal notes, course links, and local machine paths were replaced in `docs/PLAN.md`. Both remain in git history. They hold no secrets, so history is not rewritten, by choice.
+The repo is public. `docs/REQUIREMENTS.md` (course requirements checklist) was removed from the tree and added to `.gitignore`; a copy is kept off the repo. The checklist remains in git history. It holds no secrets, so history is not rewritten, by choice.
 
-## Figures (U2, Dec 6, 2026)
+## Figures (Dec 6, 2026)
 
 - `make figures` (run/50_figures.py) reads saved results only; it never refits or rescores.
 - fig1 plots same-day daily mean temperature against daily mean demand for 2021 to 2024. It is a descriptive plot, not a model input (models use prior-day temperature only).
 - fig2 shows Jul 26 to Jul 30, 2025 (5 days), the longest run of complete days around the July peak. Missing demand on Jul 24 removes Jul 24 to 25 and one Jul 31 hour from the usable rows.
-- Figures carry axis labels and units only. Captions and claims are the author's.
+- Figures carry axis labels and units only. Captions are written in the report.
