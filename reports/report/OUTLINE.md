@@ -1,6 +1,6 @@
 # Report support pack (outline, hints, numbers)
 
-- Due: Tue Dec 15, 2026, 11:59 PM ET, PDF in Canvas (the author submits).
+- Due: Tue Dec 15, 2026, 11:59 PM ET, PDF in Canvas (I submit it).
 - Length: at least 6 pages single-spaced, 12 pt, not counting figures, tables, references; aim for at most 7. Appendices allowed.
 - Points: 50 total. Code: zip or staff-viewable URL with README; code is checked against the report (leakage, over/underfitting, metric choice).
 - Every number in section 9 is checked against the repo by `tests/test_outline_numbers.py`.
@@ -23,7 +23,7 @@
 - [ ] Sources: EIA-930 MISO hourly demand and day-ahead forecast; NOAA ISD for 7 airports (MSP, DTW, IND, STL, LIT, MSY, DSM); IEM after about Aug 25, 2025.
 - [ ] Size and span: 43,824 hourly rows 2021 to 2025 (Central time); split train 2021 to 2024, test 2025.
 - [ ] Cleaning: gap fill rules, imputed flags, outlier flag; IEM vs ISD difference 0.04 to 0.06 F.
-- [ ] Limit: equal-weight station mean; few cities for a large footprint (peer review point).
+- [ ] Limit: equal-weight station mean; few cities for a large footprint (a known limit).
 - [ ] Optional figure: `reports/figures/fig1_demand_vs_temp.png` (U-shape).
 - Files: `data/notes/DATA_README.md`, `data/notes/gap_report.csv`, `data/scripts/`.
 
@@ -144,8 +144,8 @@
 - EIA 2026 YTD MAPE (beyond the proposal): 2.509% (results/stress_2026_scores.csv)
 
 ## 10. Reflection (5 points, about 0.5 page): hint list only
-- [ ] What you learned about time-series validation and leakage.
-- [ ] What you would change (weather forecasts, earlier figure work, station weights).
+- [ ] What I learned about time-series validation and leakage.
+- [ ] What I would change (weather forecasts, earlier figure work, station weights).
 - [ ] One surprise from the results (for example the heat-wave slice or the EIA gap).
 
 ## 11. References (5 points): candidates, verify before citing

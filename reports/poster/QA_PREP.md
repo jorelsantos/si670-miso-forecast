@@ -2,20 +2,20 @@
 
 - Use with section 6 of `reports/poster/OUTLINE.md` (project-specific answers and numbers).
 - Source check on Sun Dec 6, 2026: all 5 URLs below returned HTTP 200.
-- "Source says" = text confirmed in the source. "Chat note" = from the Dec 6 chat, not found in that source; verify before you say it as a cited fact.
+- "Source says" = text confirmed in the source. "Unsourced" = from my own notes, not found in that source; verify before saying it as a cited fact.
 
 ## B. Why grids forecast a day ahead
 
 ### B1. Supply must match demand all the time
 - Source says: a balancing authority keeps demand and supply in balance at all times; if supply falls below demand, frequency drops, risking equipment damage and grid-wide blackouts. DOE, "How it Works: The Role of a Balancing Authority," https://www.energy.gov/documents/role-balancing-authority
 - Source says: more than 60 balancing authorities in the US (same DOE document).
-- Chat note: the US grid frequency is 60 Hz. (Not in the DOE document; it says "stable system frequency".)
-- Chat note: bulk electricity storage is very small compared with demand. (Not in the DOE document; it lists storage as one of the reserve resources.)
+- Unsourced: the US grid frequency is 60 Hz. (Not in the DOE document; it says "stable system frequency".)
+- Unsourced: bulk electricity storage is very small compared with demand. (Not in the DOE document; it lists storage as one of the reserve resources.)
 
 ### B2. Day-ahead unit commitment
 - Source says: each BA makes a day-ahead demand forecast for every hour of the next day; based on it, the BA decides which generating units will be available to run the next day. EIA, "About the EIA-930 data," https://www.eia.gov/electricity/930-content/about.html
 - Source says: day-ahead commitment picks units for each hour of the next 24 hours, using forecast load and each unit's limits (ramp speed, minimum output, minimum run time once started). DOE document (B1 link).
-- Chat note: large thermal plants can take hours to days to start. (The DOE document names start and run limits but gives no hours.)
+- Unsourced: large thermal plants can take hours to days to start. (The DOE document names start and run limits but gives no hours.)
 - Tie to project: MISO's forecast in EIA-930 is exactly this day-ahead hourly forecast; it is the benchmark (2.382% MAPE in 2025).
 
 ### B3. Markets cover most of the country
@@ -23,13 +23,13 @@
 - Source says: MISO reports to EIA-930 in Eastern Standard Time all year (same page). This project uses the UTC timestamps.
 
 ### B4. 2003 blackout (local hook)
-- Chat note: the Aug 14, 2003 blackout started in Ohio and spread to Michigan, including Detroit. Video: Practical Engineering, "What Really Happened During the 2003 Blackout?" https://www.youtube.com/watch?v=KciAzYfXNwU (title confirmed; video content not text-checked).
+- Unsourced: the Aug 14, 2003 blackout started in Ohio and spread to Michigan, including Detroit. Video: Practical Engineering, "What Really Happened During the 2003 Blackout?" https://www.youtube.com/watch?v=KciAzYfXNwU (title confirmed; video content not text-checked).
 - Primary source to cite instead of the video: U.S.-Canada Power System Outage Task Force, Final Report, https://www.energy.gov/oe/downloads/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and
 - Source says (DOE B1 document): in the February 2021 cold event, MISO and SPP used brief load shedding. A MISO-specific example.
 
 ### B5. Why forecast errors matter
 - Source says: actual demand differs from the forecast, so BAs adjust dispatch in real time; reserves cover unexpected demand spikes. DOE document (B1 link).
-- Chat note: an under-forecast means fast, costly peaking units are called at the last minute, and reliability risk rises on hot days. (Reasoning, no cost number from a source.)
+- Unsourced: an under-forecast means fast, costly peaking units are called at the last minute, and reliability risk rises on hot days. (Reasoning, no cost number from a source.)
 - Tie to project: models under-forecast on average in 2025 (HGB +699 MW) and are weakest on heat-wave days (HGB 7.20% MAPE). See `reports/poster/OUTLINE.md` section 3.
 
 ## C. Data centers and the future

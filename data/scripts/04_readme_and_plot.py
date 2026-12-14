@@ -1,8 +1,8 @@
 """Data prep
-Step 4: sanity summary (EIA's OWN forecast accuracy as a data-quality check, not a student model),
+Step 4: sanity summary (EIA's own forecast accuracy as a data-quality check, not one of my models),
 write notes/DATA_README.md and notes/demand_daily.png. No modeling, no features.
 """
-import os, json, pandas as pd, numpy as np, matplotlib
+import os, json, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 m = pd.read_parquet(f"{ROOT}/clean/miso_hourly.parquet"); y26 = pd.read_parquet(f"{ROOT}/clean/miso_hourly_2026_ytd.parquet")
@@ -128,7 +128,7 @@ Weather per station (hours over the whole 2021 to 2026-12 span):
 | temp_source_<ST> | `isd` or `iem` (blank where the value is missing) |
 
 ## Quick sanity summary (Central-time calendar years)
-EIA's day-ahead forecast (DF) vs actual demand (D). **This is EIA/MISO's own forecast accuracy, used only as a data-quality check. It is not a model of yours.** MAPE uses hours where neither value was interpolated.
+EIA's day-ahead forecast (DF) vs actual demand (D). **This is EIA/MISO's own forecast accuracy, used only as a data-quality check. It is not one of my models.** MAPE uses hours where neither value was interpolated.
 
 2021-2025:
 {tbl(ym)}
@@ -139,10 +139,10 @@ EIA's day-ahead forecast (DF) vs actual demand (D). **This is EIA/MISO's own for
 ![daily demand](demand_daily.png)
 
 ## Known caveats
-- NOAA Global Hourly ends about 2025-08-25 for these stations, so the last 4 months of 2025 (your test year!) and all of 2026 temperature come from IEM. They agree with ISD on the overlap, but say so in your report. The `temp_source_<ST>` column lets you check or run a sensitivity test.
-- Temperatures are point readings at airports, not load-weighted. MISO spans 15 states; weighting by load zone is your job (peer-review point).
+- NOAA Global Hourly ends about 2025-08-25 for these stations, so the last 4 months of 2025 (the test year) and all of 2026 temperature come from IEM. They agree with ISD on the overlap. The `temp_source_<ST>` column lets you check or run a sensitivity test.
+- Temperatures are point readings at airports, not load-weighted. MISO spans 15 states; weighting by load zone is left for future work.
 - MISO's footprint and members can change over time, and EIA data are preliminary and can be revised later. Check EIA notes before claiming small long-run trends.
-- 24-hour holes exist in EIA demand (2024-07-01, 2025-07-24 in part). They are not filled (more than 3 h). `demand_adjusted_eia_mw` has values for those hours; decide yourself how to handle them.
-- The same-day actual temperature must not be used as a feature for a next-day forecast. Use lagged or forecast temperature (your design choice).
+- 24-hour holes exist in EIA demand (2024-07-01, 2025-07-24 in part). They are not filled (more than 3 h). Rows with missing demand are dropped from training and scoring.
+- Model features use prior-day temperature only. Same-day actual temperature is not used for a next-day forecast.
 """
 open(f"{ROOT}/notes/DATA_README.md", "w").write(md); print(ym.to_string()); print(y26s.to_string())

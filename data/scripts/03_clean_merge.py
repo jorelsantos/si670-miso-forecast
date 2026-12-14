@@ -1,6 +1,6 @@
 """Data prep
-Step 3: clean + merge MISO EIA-930 demand with station temperatures into ONE hourly table.
- - NO feature engineering (no lags, no degree days, no calendar features), NO modeling.
+Step 3: clean + merge MISO EIA-930 demand with station temperatures into one hourly table.
+ - No feature engineering (no lags, no degree days, no calendar features) and no modeling.
  - Time convention: timestamp_utc = START of the hour (EIA gives END of hour; kept as eia_utc_hour_end).
    timestamp_central = same instant in America/Chicago (DST aware).
  - Short gaps (<=3 consecutive hours) in demand / EIA day-ahead forecast / station temps are linearly
