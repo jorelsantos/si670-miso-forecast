@@ -18,7 +18,7 @@ Next-day hourly electricity demand forecasting for the MISO grid (Midwest and So
 | MISO day-ahead forecast (EIA-930) | `eia_df` | 1,790 | 2.38 |
 
 - All success targets locked before the test are met (`results/targets_check.json`): S1 (at most 3.864%), S1+ (at most 3.434%), S2 (within 1 point of EIA, at most 3.382%).
-- MISO's day-ahead forecast is still more accurate than every model here. It uses weather forecasts; these models use prior-day observed temperature only.
+- MISO's day-ahead forecast is still more accurate than every model here. One possible reason, not tested here, is that it can use weather forecasts, while these models use prior-day observed temperature only.
 - With a 48 h demand lag instead of 24 h, HistGradientBoosting scores 4.06% (`results/test_2025_strict_scores.csv`).
 - Weak spots: heat-wave days and the top 5% demand hours (`results/slices_2025.csv`, `reports/figures/fig6_limits_slices.png`).
 - 2025 residuals (`results/drift_facts.md`) are consistent with an upward load shift; weather and other loads are not ruled out.
