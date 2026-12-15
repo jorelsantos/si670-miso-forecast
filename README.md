@@ -123,6 +123,10 @@ Figure map: fig1 demand vs temperature, fig2 a summer week, fig3 MAPE by model (
 - `reports/report/`: report outline and number sheet.
 - `docs/`: decisions log (`DECISIONS.md`) and locked targets.
 
+## Code sources
+- AI-assisted (Grok 4.7): figure and plot code in `src/miso/plots.py`, `run/50_figures.py` and `data/scripts/04_readme_and_plot.py`. I reviewed and edited this code and checked every figure against the result files.
+- Everything else (data cleaning, features, models, evaluation, poster code and tests) is my own work.
+
 ## License
 - Code: MIT, see `LICENSE`.
 - Data: the MIT license does not cover the data. EIA-930 and NOAA data are US government public data. IEM states its materials are in the public domain and asks for attribution to the Iowa Environmental Mesonet of Iowa State University. Please cite EIA, NOAA NCEI, and IEM when you reuse `data/clean/`.
